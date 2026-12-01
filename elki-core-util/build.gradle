@@ -143,7 +143,7 @@ tasks.named("sourcesJar").configure { dependsOn generateCodeHeaps }
 
 dependencies {
   api project(':elki-logging')
-  api("net.jafama:jafama:[2.3.0,3)")
-  api("it.unimi.dsi:fastutil:[8,9)")
-  testImplementation("junit:junit:[4.8,)")
+  api("net.jafama:jafama:[2.3,2.4)")
+  api("it.unimi.dsi:fastutil:[8.5,8.6)")
+  testImplementation("junit:junit:[4.13,4.14)")
 }

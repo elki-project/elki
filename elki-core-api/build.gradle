@@ -1,7 +1,7 @@
 description = 'ELKI - Core APIs'
 dependencies {
   api project(':elki-core-dbids')
-  testImplementation("junit:junit:[4.8,)")
+  testImplementation("junit:junit:[4.13,4.14)")
 }
 
 // Resources: insert version number

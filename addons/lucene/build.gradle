@@ -3,5 +3,5 @@ dependencies {
   api project(':elki')
   implementation("org.apache.lucene:lucene-core:3.6.2")
   implementation("org.apache.lucene:lucene-queries:3.6.2")
-  testImplementation("junit:junit:[4.8,)")
+  testImplementation("junit:junit:[4.13,4.14)")
 }

@@ -1,5 +1,5 @@
 plugins {
-  id "com.gradleup.shadow" version "8.3.6"
+  id "com.gradleup.shadow" version "9.6.1"
 }
 
 description = 'ELKI - Single-jar Bundle'
@@ -74,6 +74,7 @@ javadoc.dependsOn documentReferences
 
 shadowJar {
   dependsOn jar
+  duplicatesStrategy = DuplicatesStrategy.INCLUDE // Needed so transformers see duplicate files
   from jar.outputs.files // To include the bundle jar with above notices!
   //configurations = [ project.configurations.implementation ]
   destinationDirectory = project.parent.rootDir
@@ -88,13 +89,13 @@ shadowJar {
     path = "META-INF/elki"
   }
   // To merge apache notice files:
-  def notices = new com.github.jengelman.gradle.plugins.shadow.transformers.ApacheNoticeResourceTransformer()
-  notices.projectName = "ELKI Data Mining Framework"
-  notices.organizationName = "ELKI Development Team"
-  notices.organizationURL = "https://elki-project.github.io/"
-  notices.inceptionYear = "2005"
-  notices.copyright = "ELKI Data Mining Framework\nCopyright ${year} ELKI Development Team (https://elki-project.github.io/)\nand distributed under the GNU Affero General Public License (AGPL-3+).\n"
-  transform notices
+  transform(com.github.jengelman.gradle.plugins.shadow.transformers.ApacheNoticeResourceTransformer) {
+    projectName = "ELKI Data Mining Framework"
+    organizationName = "ELKI Development Team"
+    organizationURL = "https://elki-project.github.io/"
+    inceptionYear = "2005"
+    copyright = "ELKI Data Mining Framework\nCopyright ${year} ELKI Development Team (https://elki-project.github.io/)\nand distributed under the GNU Affero General Public License (AGPL-3+).\n"
+  }
   // We compile our own licensing information, as these tend to clash
   exclude "META-INF/license/**"
   exclude "META-INF/LICENSE*"
@@ -143,7 +144,7 @@ if (!isSnapshot && project.hasProperty("signing.gnupg.keyName")) {
   publishing {
     publications {
       shadow(MavenPublication) {
-        project.shadow.component(it)
+        from components.shadow
       }
     }
   }

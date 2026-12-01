@@ -1,5 +1,5 @@
 description = 'ELKI - Parallel Processing Core'
 dependencies {
   api project(':elki-core-math')
-  testImplementation("junit:junit:[4.8,)")
+  testImplementation("junit:junit:[4.13,4.14)")
 }

@@ -1,5 +1,5 @@
 description = 'ELKI - Core DBIDs Integer Implementation'
 dependencies {
   api project(':elki-core-dbids')
-  testImplementation("junit:junit:[4.8,)")
+  testImplementation("junit:junit:[4.13,4.14)")
 }

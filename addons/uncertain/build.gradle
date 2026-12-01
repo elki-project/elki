@@ -1,5 +1,5 @@
 description = 'ELKI - Uncertain data handling'
 dependencies {
   api project(':elki-clustering')
-  testImplementation("junit:junit:[4.8,)")
+  testImplementation("junit:junit:[4.13,4.14)")
 }
